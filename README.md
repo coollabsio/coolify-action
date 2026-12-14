@@ -27,7 +27,7 @@ No secret is stored in GitHub. The API token is masked in the logs and works onl
 
 ## Set up Coolify
 
-Create a trusted publisher in Coolify, in `Security` > `API Tokens` > `Trusted publishers`:
+Create a trusted publisher in Coolify, in `Keys & Tokens` > `API Tokens` > `Trusted publishers`:
 
 | Field | Value |
 | --- | --- |
