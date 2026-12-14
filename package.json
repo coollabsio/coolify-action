@@ -1,5 +1,5 @@
 {
-  "name": "coolify-deploy-action",
+  "name": "coolify-action",
   "version": "1.0.0",
   "description": "Deploy to Coolify from GitHub Actions with OIDC trusted publishing",
   "private": true,

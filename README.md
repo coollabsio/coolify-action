@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 steps:
-  - uses: coollabsio/coolify-deploy-action@v1
+  - uses: coollabsio/coolify-action@v1
     with:
       url: https://coolify.example.com
       uuid: abc123
@@ -59,7 +59,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: coollabsio/coolify-deploy-action@v1
+      - uses: coollabsio/coolify-action@v1
         with:
           url: https://coolify.example.com
           uuid: abc123
@@ -80,7 +80,7 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: coollabsio/coolify-deploy-action@v1
+      - uses: coollabsio/coolify-action@v1
         with:
           url: https://coolify.example.com
           tag: production
@@ -91,7 +91,7 @@ Trusted publisher subject: `repo:OWNER@OWNER_ID/REPO@REPO_ID:environment:product
 ### Wait for the result
 
 ```yaml
-      - uses: coollabsio/coolify-deploy-action@v1
+      - uses: coollabsio/coolify-action@v1
         with:
           url: https://coolify.example.com
           uuid: abc123,def456
@@ -106,7 +106,7 @@ The step fails if a deployment fails, is cancelled, or does not finish within `w
 
 ```yaml
       - id: coolify
-        uses: coollabsio/coolify-deploy-action@v1
+        uses: coollabsio/coolify-action@v1
         with:
           url: https://coolify.example.com
           uuid: abc123
@@ -127,7 +127,7 @@ The token has only the permissions of the trusted publisher and expires after it
 If you call the API with a stored token today, switch to this action first and keep the token:
 
 ```yaml
-      - uses: coollabsio/coolify-deploy-action@v1
+      - uses: coollabsio/coolify-action@v1
         with:
           url: https://coolify.example.com
           uuid: abc123
@@ -173,7 +173,7 @@ The action also writes a table of the deployments to the job summary.
 - Pull requests from forks get no ID token, so they cannot deploy. Do not use `pull_request_target` to work around this.
 - Keep the subject narrow: one branch or one environment. Add the `repository_id` claim.
 - Give the trusted publisher only the `deploy` permission (and `read` for `wait`), and limit it to the resources of the repository.
-- Pin the action to a full commit SHA, for example `coollabsio/coolify-deploy-action@<sha> # v1.0.0`, or at least to `@v1`.
+- Pin the action to a full commit SHA, for example `coollabsio/coolify-action@<sha> # v1.0.0`, or at least to `@v1`.
 - The action logs resource UUIDs, statuses, and deployment URLs. It never logs a token.
 
 ## Development
